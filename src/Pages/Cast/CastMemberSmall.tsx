@@ -9,7 +9,6 @@ import {
   Image,
   Pressable,
   ImageErrorEvent,
-  NativeSyntheticEvent,
 } from "react-native";
 import { useAppSelector } from "../../Redux/hooks";
 import { CastMember } from "../../Types/AppTypes";

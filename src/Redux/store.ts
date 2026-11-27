@@ -1,5 +1,4 @@
-import { configureStore, combineReducers } from "@reduxjs/toolkit";
-import { ThunkMiddleware } from "redux-thunk";
+import { configureStore, combineReducers, Middleware, isAction } from "@reduxjs/toolkit";
 import {
   FLUSH,
   PAUSE,
@@ -36,15 +35,13 @@ const persistRootReducer = persistReducer(
     key: "rootReducer",
     storage: AsyncStorage,
   },
-  rootReducer
+  rootReducer,
 );
 
-const ACTION_LOGGER: ThunkMiddleware<RootStateType> = ({ getState }) => {
-  return (next) => {
-    return async (action) => {
-      console.log(action.type);
-      return next(action);
-    };
+const ACTION_LOGGER: Middleware = ({ getState }) => {
+  return (next) => (action) => {
+    if (__DEV__ && isAction(action)) console.log(action.type);
+    return next(action);
   };
 };
 

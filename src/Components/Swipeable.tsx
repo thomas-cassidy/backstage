@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { type ComponentRef, useRef } from "react";
 import {
   useAnimatedValue,
   Animated,
@@ -87,7 +87,7 @@ const Swipeable = ({
     },
   });
 
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const styles = StyleSheet.create({
     container: {
