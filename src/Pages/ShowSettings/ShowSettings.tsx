@@ -1,5 +1,5 @@
 import { ScrollView, Text, View, StyleSheet, Alert, TextInput } from "react-native";
-import React from "react";
+
 import { GlobalColors, GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { FormLine, PageContainer, PageHeader, RoundButton, Spacer } from "../../Components";
 import { StackNavigationProp } from "@react-navigation/stack";

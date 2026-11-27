@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { View, Text, StyleSheet, Dimensions, SafeAreaView, TextInput } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { PageHeader, RoundButton } from "../../Components";

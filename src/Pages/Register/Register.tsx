@@ -7,7 +7,7 @@ import {
   Animated,
   useAnimatedValue,
 } from "react-native";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FormLine, PageHeader, RoundButton } from "../../Components";
 import { useAppDispatch, useAppSelector } from "../../Redux/hooks";
 import { Sizes, GlobalColors, GlobalStyles } from "../../Util/GlobalStyles";

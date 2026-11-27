@@ -1,4 +1,3 @@
-import React from "react";
 import { StyleSheet, PressableProps, TouchableOpacity } from "react-native";
 import { GlobalColors } from "../Util/GlobalStyles";
 

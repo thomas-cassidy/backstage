@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentRef } from "react";
 import {
   Alert,
   Animated,
@@ -30,7 +30,7 @@ const Todos = () => {
   const [newTodoName, setNewTodoName] = useState("");
 
   const [renderList, setRenderList] = useState<ToDo[]>(() =>
-    todos.map((t) => t).sort((a, b) => (a.priority === b.priority ? 0 : a.priority ? -1 : 1))
+    todos.map((t) => t).sort((a, b) => (a.priority === b.priority ? 0 : a.priority ? -1 : 1)),
   );
 
   useEffect(() => {
@@ -38,11 +38,11 @@ const Todos = () => {
       todos
         .map((t) => t)
         .sort((a, b) => (a.priority === b.priority ? 0 : a.priority ? -1 : 1))
-        .sort((a, b) => (a.completed === b.completed ? 0 : a.completed ? 1 : -1))
+        .sort((a, b) => (a.completed === b.completed ? 0 : a.completed ? 1 : -1)),
     );
   }, [todos]);
 
-  const textBoxRef = useRef<TextInput>(null);
+  const textBoxRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   return (
     <SafeAreaView style={GlobalStyles.container}>
@@ -214,7 +214,7 @@ const Todo = ({
     },
   });
 
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 

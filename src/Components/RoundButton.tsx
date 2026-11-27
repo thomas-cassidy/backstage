@@ -1,6 +1,5 @@
-import React from "react";
 import { Text, StyleSheet, TouchableOpacityProps, GestureResponderEvent } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import { TouchableOpacity } from "react-native";
 import { GlobalColors, GlobalStyles, Sizes } from "../Util/GlobalStyles";
 
 interface Props extends TouchableOpacityProps {

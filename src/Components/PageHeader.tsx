@@ -1,7 +1,6 @@
 import { useNavigation } from "@react-navigation/core";
-import React, { useState } from "react";
-import { View, Text, StyleSheet, Dimensions } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import { useState } from "react";
+import { View, Text, StyleSheet, Dimensions, TouchableOpacity } from "react-native";
 import { GlobalColors, GlobalStyles, Sizes } from "../Util/GlobalStyles";
 
 const { width } = Dimensions.get("window");

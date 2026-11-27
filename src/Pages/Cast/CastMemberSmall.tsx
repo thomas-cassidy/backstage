@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/core";
 import { StackNavigationProp } from "@react-navigation/stack";
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   View,
   Text,
@@ -8,7 +8,7 @@ import {
   Dimensions,
   Image,
   Pressable,
-  ImageErrorEventData,
+  ImageErrorEvent,
   NativeSyntheticEvent,
 } from "react-native";
 import { useAppSelector } from "../../Redux/hooks";
@@ -31,7 +31,7 @@ const CastMemberSmall = ({ castMember }: Props) => {
   const { ACCESS_TOKEN } = useAppSelector((state) => state.auth);
   const [imageRetry, setImageRetry] = useState(0);
 
-  const onError = useCallback(async (err: NativeSyntheticEvent<ImageErrorEventData>) => {
+  const onError = useCallback(async (err: ImageErrorEvent) => {
     console.log("image error", err.nativeEvent.error);
     if (imageRetry === 0) {
       await refreshAccessToken();

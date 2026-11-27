@@ -1,5 +1,5 @@
 import { StackNavigationProp } from "@react-navigation/stack";
-import React, { useCallback, useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { ScrollView, SafeAreaView, Alert, Text, View } from "react-native";
 import { BarLink, PageHeader } from "../Components";
 import { useAppDispatch, useAppSelector } from "../Redux/hooks";
@@ -64,7 +64,7 @@ const Home = ({ navigation }: HomeProps) => {
             target?: string | undefined;
           }>;
         }
-      >
+      >,
     ) => {
       if (show._id !== -1) {
         e.preventDefault();
@@ -81,7 +81,7 @@ const Home = ({ navigation }: HomeProps) => {
               },
             },
           ],
-          { cancelable: true }
+          { cancelable: true },
         );
       }
     };

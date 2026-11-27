@@ -1,5 +1,5 @@
 import { View, Modal, Text, TouchableWithoutFeedback } from "react-native";
-import React, { useRef } from "react";
+import { useRef, type ComponentRef } from "react";
 import { Picker, PickerIOS } from "@react-native-picker/picker";
 import { GlobalColors, GlobalStyles, Sizes } from "../Util/GlobalStyles";
 import { TouchableOpacity } from "react-native";
@@ -20,7 +20,7 @@ const CustomPicker = ({
   handleSelect = () => null,
   handleClose,
 }: Props) => {
-  const pickerRef = useRef<PickerIOS>(null);
+  const pickerRef = useRef<ComponentRef<typeof PickerIOS>>(null);
 
   return (
     <Modal transparent collapsable {...{ visible }} animationType="slide">
@@ -47,7 +47,7 @@ const CustomPicker = ({
           >
             {options.map((o) => (
               <Picker.Item
-                key={o}
+                key={String(o)}
                 value={o}
                 label={typeof o === "string" ? o : o.toString()}
                 color="yellow"

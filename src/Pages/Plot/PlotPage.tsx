@@ -1,8 +1,7 @@
+import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { RouteProp } from "@react-navigation/core";
 import { StackNavigationProp } from "@react-navigation/stack";
-import React, { useEffect, useRef, useState } from "react";
-import { Alert, Dimensions, SafeAreaView, StyleSheet, Text } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
+import { Alert, Dimensions, SafeAreaView, StyleSheet, Text, ScrollView } from "react-native";
 import { PageHeader } from "../../Components";
 import { useAppDispatch, useAppSelector } from "../../Redux/hooks";
 import { ADD_CUE, DELETE_CUE, EDIT_CUE, UPDATE_CUE_ASYNC } from "../../Redux/plots";
@@ -41,7 +40,7 @@ const PlotPage = ({ route, navigation, plot }: PlotPageProps) => {
   const showId = useAppSelector((state) => state.show._id);
   const [editing, setEditing] = useState(false);
   const [hasEdits, setHasEdits] = useState(false);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
     if (!editing && hasEdits) handleSaveChanges();
@@ -111,7 +110,7 @@ const PlotPage = ({ route, navigation, plot }: PlotPageProps) => {
                   },
                 },
               ],
-              { cancelable: true }
+              { cancelable: true },
             );
           }
           navigation.goBack();

@@ -1,4 +1,3 @@
-import React from "react";
 import { View, Text, TextInput, StyleSheet, TextInputProps } from "react-native";
 import { GlobalColors, GlobalStyles, Sizes } from "../Util/GlobalStyles";
 

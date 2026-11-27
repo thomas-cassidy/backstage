@@ -1,5 +1,5 @@
 import { View, Text, SafeAreaView, Animated, KeyboardAvoidingView } from "react-native";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FormLine, PageHeader, RoundButton } from "../../Components";
 import { GlobalColors, GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { StackNavigationProp } from "@react-navigation/stack";

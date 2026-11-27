@@ -1,4 +1,3 @@
-import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
   Dashboard,
@@ -17,7 +16,6 @@ import {
 import { useAppSelector } from "../Redux/hooks";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { useInterceptors } from "./Axios";
-// import { ImagePicker } from "../Components";
 import { ShowSettings } from "../Pages/ShowSettings";
 import { AppRoutes } from "./Routes";
 import { Search } from "../Pages/Dashboard";
@@ -81,7 +79,7 @@ const Navigator = () => {
       {status.loading === "loading" && (
         <View
           style={{
-            ...StyleSheet.absoluteFillObject,
+            ...StyleSheet.absoluteFill,
             alignItems: "center",
             justifyContent: "center",
           }}

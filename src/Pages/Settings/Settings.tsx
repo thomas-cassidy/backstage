@@ -1,4 +1,3 @@
-import React from "react";
 import { PageHeader, RoundButton } from "../../Components";
 import { useAppDispatch } from "../../Redux/hooks";
 import { LOGOUT_ASYNC } from "../../Redux/auth";

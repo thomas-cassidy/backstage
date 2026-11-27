@@ -1,5 +1,4 @@
 import { View, Dimensions, TouchableOpacity, StyleSheet } from "react-native";
-import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import { faGear, faSearch, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { GlobalColors, Sizes } from "../Util/GlobalStyles";

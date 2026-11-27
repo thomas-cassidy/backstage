@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -10,10 +10,10 @@ import {
   Alert,
   KeyboardAvoidingView,
   ScrollView,
+  TextInput,
 } from "react-native";
 import { RouteProp, EventArg } from "@react-navigation/core";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TextInput } from "react-native-gesture-handler";
 import { GlobalColors, GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { AppRoutes } from "../../Util/Routes";
 import { FormLine, PageHeader, RoundButton } from "../../Components";
@@ -73,7 +73,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
           category: "",
           _id: "",
           images: [],
-        }
+        },
   );
   const [currentImage, setCurrentImage] = useState(0);
   const [newImage, setNewImage] = useState<ImagePicker.ImagePickerAsset>();
@@ -115,7 +115,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
       dispatch(UPDATE_CASTMEMBER_ASYNC({ castMember: tempCastMember, image: newImage })).then(
         (e) => {
           if (e.meta.requestStatus === "fulfilled") setHasChanges(false);
-        }
+        },
       );
     }
   }, [editing]);
@@ -133,7 +133,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
             target?: string | undefined;
           }>;
         }
-      >
+      >,
     ) => {
       console.log(newCastMember);
       if (!newCastMember && hasChanges) {
@@ -159,7 +159,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
     const perm = await ImagePicker.requestCameraPermissionsAsync();
     if (!perm.granted)
       return Alert.alert(
-        "You will need to give permission for this app to access the camera in the settings app."
+        "You will need to give permission for this app to access the camera in the settings app.",
       );
     // const result = await ImagePicker.launchCameraAsync({
     //   allowsMultipleSelection: false,
@@ -179,15 +179,15 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
   const imageSource = newImage
     ? { uri: newImage.uri }
     : tempCastMember.images?.length
-    ? {
-        uri: `${API_URI}/images/${tempCastMember.images[currentImage]}`,
-        headers: {
-          "x-access-token": ACCESS_TOKEN,
-        },
-      }
-    : {
-        uri: "https://images-na.ssl-images-amazon.com/images/I/51+E4VHsZ6L.jpg",
-      };
+      ? {
+          uri: `${API_URI}/images/${tempCastMember.images[currentImage]}`,
+          headers: {
+            "x-access-token": ACCESS_TOKEN,
+          },
+        }
+      : {
+          uri: "https://images-na.ssl-images-amazon.com/images/I/51+E4VHsZ6L.jpg",
+        };
 
   return (
     <DismissKeyboard>
@@ -305,7 +305,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
             onPress={async () => {
               if (!tempCastMember.role) return Alert.alert("Cast member must have a role");
               await dispatch(
-                ADD_CASTMEMBER_ASYNC({ castMember: tempCastMember, image: newImage })
+                ADD_CASTMEMBER_ASYNC({ castMember: tempCastMember, image: newImage }),
               ).then((e) => {
                 if (e.meta.requestStatus === "fulfilled") {
                   console.log("plop");
@@ -330,7 +330,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
                     style: "destructive",
                     onPress: async () =>
                       await dispatch(DELETE_CASTMEMBER_ASYNC({ castMember: tempCastMember })).then(
-                        () => navigation.goBack()
+                        () => navigation.goBack(),
                       ),
                   },
                 ]);

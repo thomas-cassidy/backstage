@@ -1,8 +1,14 @@
 import { useNavigation } from "@react-navigation/core";
 import { StackNavigationProp } from "@react-navigation/stack";
-import React from "react";
-import { View, Text, StyleSheet, Dimensions, TextInput } from "react-native";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Dimensions,
+  TextInput,
+  ScrollView,
+  TouchableOpacity,
+} from "react-native";
 import { BarLink, RadioButton, RoundButton } from "../../Components";
 import { useAppSelector } from "../../Redux/hooks";
 import { CueType } from "../../Types/AppTypes";

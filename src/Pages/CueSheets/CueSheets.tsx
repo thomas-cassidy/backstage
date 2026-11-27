@@ -1,7 +1,5 @@
 import { StackNavigationProp } from "@react-navigation/stack";
-import React from "react";
-import { Alert, Dimensions, SafeAreaView, Text, TouchableOpacity } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
+import { Alert, Dimensions, SafeAreaView, Text, TouchableOpacity, ScrollView } from "react-native";
 import { BarLink, PageHeader, RoundButton, Swipeable } from "../../Components";
 import { useAppSelector } from "../../Redux/hooks";
 import { GlobalStyles, Sizes } from "../../Util/GlobalStyles";
