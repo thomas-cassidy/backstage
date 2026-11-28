@@ -26,7 +26,7 @@ const ShowSettings = ({ navigation }: Props) => {
         style: "destructive",
         onPress: () => {
           dispatch(DELETE_SHOW()).then((e) => {
-            if (e.meta.requestStatus === "fulfilled") navigation.navigate("Dashboard");
+            if (e.meta.requestStatus === "fulfilled") navigation.popTo("Dashboard");
           });
         },
       },

@@ -1,9 +1,7 @@
 export type User = {
-  __v: number;
   _id: number | string;
   name: string;
   email: string;
-  password?: string;
   shows: { _id: number | string; name: string }[];
 };
 

@@ -31,12 +31,12 @@ export const ADD_CASTMEMBER_ASYNC = createAsyncThunk<
         formData.append("image", {
           uri: image.uri,
           name: image.fileName === null ? "image.jpg" : image.fileName,
-          type: image.type,
+          type: image.type ?? "image",
         });
     }
     const response = await AXIOS_API.post<ExpectedServerSuccess | ExpectedServerFailure>(
       `/shows/${getState().show._id}/cast`,
-      formData
+      formData,
     );
     if (response.data.status === "error") {
       console.log("cast add", response.data.error);

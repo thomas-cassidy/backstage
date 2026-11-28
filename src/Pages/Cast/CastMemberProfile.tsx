@@ -185,10 +185,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
             "x-access-token": ACCESS_TOKEN,
           },
         }
-      : {
-          uri: "https://images-na.ssl-images-amazon.com/images/I/51+E4VHsZ6L.jpg",
-        };
-
+      : require("../../Assets/placeholder_headshot.png");
   return (
     <DismissKeyboard>
       <SafeAreaView style={styles.container}>
