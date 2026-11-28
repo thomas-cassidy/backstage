@@ -1,6 +1,6 @@
 import axios from "axios";
 import * as secureStore from "expo-secure-store";
-import { API_URI } from "./InitialState";
+import { API_URI } from "./Config";
 
 export const refreshAccessToken = async (): Promise<string> => {
   const REFRESH_TOKEN = await secureStore.getItemAsync("REFRESH_TOKEN");
@@ -13,7 +13,7 @@ export const refreshAccessToken = async (): Promise<string> => {
       headers: {
         "x-refresh-token": REFRESH_TOKEN,
       },
-    }
+    },
   );
 
   return response.data.ACCESS_TOKEN;

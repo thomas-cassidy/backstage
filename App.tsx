@@ -1,4 +1,4 @@
-import { NavigationContainer } from "@react-navigation/native";
+import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
 import { LoadAssets } from "./src/Components";
 import { Provider } from "react-redux";
@@ -15,6 +15,7 @@ export default function App() {
           <StatusBar style={"light"} />
           <NavigationContainer
             theme={{
+              ...DefaultTheme,
               colors: {
                 background: GlobalColors.background,
                 border: "none",

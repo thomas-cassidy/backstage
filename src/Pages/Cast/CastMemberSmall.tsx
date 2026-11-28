@@ -1,4 +1,4 @@
-import { useNavigation } from "@react-navigation/core";
+import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useCallback, useState } from "react";
 import {
@@ -14,9 +14,9 @@ import { useAppSelector } from "../../Redux/hooks";
 import { CastMember } from "../../Types/AppTypes";
 import { GlobalColors, GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { AppRoutes } from "../../Util/Routes";
-import { API_URI } from "../../Util/InitialState";
-import { refreshAccessToken } from "../../Util/RefreshAccessToken";
 
+import { refreshAccessToken } from "../../Util/RefreshAccessToken";
+import { API_URI } from "../../Util/Config";
 const { width } = Dimensions.get("window");
 
 interface Props {

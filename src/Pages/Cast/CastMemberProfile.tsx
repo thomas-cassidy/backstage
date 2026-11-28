@@ -12,7 +12,7 @@ import {
   ScrollView,
   TextInput,
 } from "react-native";
-import { RouteProp, EventArg } from "@react-navigation/core";
+import { RouteProp, EventArg } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { GlobalColors, GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { AppRoutes } from "../../Util/Routes";
@@ -24,13 +24,13 @@ import {
   UPDATE_CASTMEMBER_ASYNC,
 } from "../../Redux/cast";
 import { CastMember } from "../../Types/AppTypes";
-import { API_URI } from "../../Util/InitialState";
 import { REFRESH_ACCESS_TOKEN } from "../../Redux/auth";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import { faChevronLeft, faChevronRight, faTrashAlt } from "@fortawesome/free-solid-svg-icons";
 import { getAuth, getCast } from "../../Redux/Helpers";
 import * as ImagePicker from "expo-image-picker";
 import DismissKeyboard from "../../Components/DismissKeyboard";
+import { API_URI } from "../../Util/Config";
 
 const { width } = Dimensions.get("window");
 

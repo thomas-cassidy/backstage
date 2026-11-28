@@ -114,6 +114,7 @@ const Login = ({ navigation }: Props) => {
               editing={true}
               onChangeText={(e) => setEmail(e)}
               value={email}
+              autoCapitalize={"none"}
               textContentType={"username"}
             />
             <View style={{ height: Sizes.l }} />
@@ -123,6 +124,7 @@ const Login = ({ navigation }: Props) => {
               editing={true}
               onChangeText={(e) => setPassword(e)}
               value={password}
+              autoCapitalize={"none"}
               textContentType={"password"}
               onSubmitEditing={handleLogin}
             />

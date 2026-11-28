@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentRef } from "react";
-import { RouteProp } from "@react-navigation/core";
+import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Alert, Dimensions, SafeAreaView, StyleSheet, Text, ScrollView } from "react-native";
 import { PageHeader } from "../../Components";

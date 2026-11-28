@@ -1,6 +1,6 @@
 import axios from "axios";
 import { User } from "../Types/AppTypes";
-import { API_URI } from "./InitialState";
+import { API_URI } from "./Config";
 
 export const fetchShowNames = async (userData: User, ACCESS_TOKEN: string) => {
   console.log("fetchshownames");

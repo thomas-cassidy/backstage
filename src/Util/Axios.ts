@@ -2,9 +2,9 @@ import axios, { AxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { SET_ACCESS_TOKEN } from "../Redux/auth";
 import { useAppDispatch, useAppSelector } from "../Redux/hooks";
-import { API_URI } from "./InitialState";
 import { refreshAccessToken } from "./RefreshAccessToken";
 import { getAuth } from "../Redux/Helpers";
+import { API_URI } from "./Config";
 
 export const AXIOS_API = axios.create({
   baseURL: API_URI,
@@ -33,8 +33,8 @@ export const useInterceptors = (): number[] => {
         },
         (error) => {
           Promise.reject(error);
-        }
-      )
+        },
+      ),
     );
 
     setResInterceptor(() =>
@@ -64,8 +64,8 @@ export const useInterceptors = (): number[] => {
             return AXIOS_API(originalRequest);
           }
           return error.response;
-        }
-      )
+        },
+      ),
     );
   }, [auth.ACCESS_TOKEN]);
 

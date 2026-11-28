@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import axios, { AxiosResponse } from "axios";
-import { API_URI } from "../Util/InitialState";
 import * as secureStore from "expo-secure-store";
 import { ExpectedServerFailure, User } from "../Types/AppTypes";
 import { fetchShowNames } from "../Util/FetchShowNames";
@@ -9,6 +8,7 @@ import { SET_LOADED, SET_LOADING } from "./status";
 import { refreshAccessToken } from "../Util/RefreshAccessToken";
 import { Alert } from "react-native";
 import { RootState } from "./store";
+import { API_URI } from "../Util/Config";
 
 export interface IAuthState {
   status: "loading" | "idle";
@@ -54,7 +54,7 @@ export const REGISTER = createAsyncThunk<
     dispatch(SET_LOADED());
     Alert.alert(
       "Thank you for registering!",
-      "You can now log in with your email address and the password you set up."
+      "You can now log in with your email address and the password you set up.",
     );
     return response.data;
   } catch (e: any) {
@@ -107,7 +107,7 @@ export const REFRESH_ACCESS_TOKEN = createAsyncThunk(
     const ACCESS_TOKEN = await refreshAccessToken();
     dispatch(SET_ACCESS_TOKEN(ACCESS_TOKEN));
     return;
-  }
+  },
 );
 
 interface ExpectedServerSuccessAuthorize {
@@ -130,7 +130,7 @@ export const ACCESS_SHOW = createAsyncThunk<
         _id,
         password,
       },
-      { headers: { "x-access-token": getState().auth.ACCESS_TOKEN } }
+      { headers: { "x-access-token": getState().auth.ACCESS_TOKEN } },
     );
     if (response.data.status === "error") throw response.data.error;
     dispatch(ADD_SHOW_TO_USER({ _id, name }));
