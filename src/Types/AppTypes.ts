@@ -24,6 +24,7 @@ export type CastMember = {
   category?: string;
   _id: number | string;
   images?: string[];
+  imageUrls?: string[];
 };
 
 export interface CastState {

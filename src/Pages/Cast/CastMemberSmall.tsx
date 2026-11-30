@@ -10,13 +10,14 @@ import {
   Pressable,
   ImageErrorEvent,
 } from "react-native";
-import { useAppSelector } from "../../Redux/hooks";
+import { useAppDispatch, useAppSelector } from "../../Redux/hooks";
 import { CastMember } from "../../Types/AppTypes";
 import { GlobalColors, GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { AppRoutes } from "../../Util/Routes";
 
 import { refreshAccessToken } from "../../Util/RefreshAccessToken";
 import { API_URI } from "../../Util/Config";
+import { GET_SHOW_ASYNC } from "../../Redux/show";
 const { width } = Dimensions.get("window");
 
 interface Props {
@@ -27,16 +28,16 @@ const image_size = 110;
 
 const CastMemberSmall = ({ castMember }: Props) => {
   const navigation = useNavigation<StackNavigationProp<AppRoutes, "Cast">>();
-  const { ACCESS_TOKEN } = useAppSelector((state) => state.auth);
-  const [imageRetry, setImageRetry] = useState(0);
+  const showId = useAppSelector((s) => s.show._id);
+  const dispatch = useAppDispatch();
+  const [failed, setFailed] = useState(false);
 
-  const onError = useCallback(async (err: ImageErrorEvent) => {
-    console.log("image error", err.nativeEvent.error);
-    if (imageRetry === 0) {
-      await refreshAccessToken();
-      setImageRetry((prev) => prev + 1);
+  const onError = () => {
+    if (!failed) {
+      setFailed(true);
+      dispatch(GET_SHOW_ASYNC({ showId }));
     }
-  }, []);
+  };
 
   return (
     <Pressable
@@ -45,14 +46,11 @@ const CastMemberSmall = ({ castMember }: Props) => {
     >
       <View style={{ flexDirection: "row", marginBottom: Sizes.s }}>
         <Image
-          key={`Image-${imageRetry}`}
+          key={`Image-${failed}`}
           source={
-            castMember.images?.length
+            castMember.imageUrls?.length
               ? {
-                  uri: `${API_URI}/images/${castMember.images[0]}`,
-                  headers: {
-                    "x-access-token": ACCESS_TOKEN,
-                  },
+                  uri: `${API_URI}/images/${castMember.imageUrls[0]}`,
                 }
               : require("../../Assets/placeholder_headshot.png")
           }

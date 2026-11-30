@@ -6,7 +6,6 @@ import { AXIOS_API } from "../Util/Axios";
 import { initialCastState } from "../Util/InitialState";
 import { RootState } from "./store";
 import { ImagePickerAsset } from "expo-image-picker";
-import FormData from "form-data";
 
 interface ExpectedServerSuccess {
   status: "ok";
@@ -17,23 +16,27 @@ interface ExpectedServerFailure {
   error: string;
 }
 
+const buildCastForm = (action: string, castMember: CastMember, image?: ImagePickerAsset) => {
+  const form = new FormData();
+  form.append("action", action);
+  form.append("data", JSON.stringify(castMember));
+  if (image) {
+    form.append("image", {
+      uri: image.uri,
+      name: image.fileName ?? "photo.jpg",
+      type: image.mimeType ?? "image/jpeg",
+    } as unknown as Blob);
+  }
+  return form;
+};
+
 export const ADD_CASTMEMBER_ASYNC = createAsyncThunk<
   CastMember[],
   { castMember: CastMember; image?: ImagePickerAsset },
   { state: RootState }
 >("cast/ADD_CASTMEMBER_ASYNC", async ({ castMember, image }, { getState }) => {
   try {
-    const formData = new FormData();
-    formData.append("action", "ADD");
-    formData.append("data", JSON.stringify(castMember));
-    if (image) {
-      if (image.fileName === null)
-        formData.append("image", {
-          uri: image.uri,
-          name: image.fileName === null ? "image.jpg" : image.fileName,
-          type: image.type ?? "image",
-        });
-    }
+    const formData = buildCastForm("ADD", castMember, image);
     const response = await AXIOS_API.post<ExpectedServerSuccess | ExpectedServerFailure>(
       `/shows/${getState().show._id}/cast`,
       formData,
@@ -55,16 +58,7 @@ export const UPDATE_CASTMEMBER_ASYNC = createAsyncThunk<
   { state: RootState }
 >("cast/UPDATE_CASTMEMBER_ASYNC", async ({ castMember, image }, { getState, dispatch }) => {
   try {
-    const formData = new FormData();
-    formData.append("action", "UPDATE");
-    formData.append("data", JSON.stringify(castMember));
-    if (image) {
-      formData.append("image", {
-        uri: image.uri,
-        name: image.fileName,
-        type: image.type,
-      });
-    }
+    const formData = buildCastForm("UPDATE", castMember, image);
 
     const response: AxiosResponse<any, ExpectedServerSuccess | ExpectedServerFailure> =
       await AXIOS_API.post(`/shows/${getState().show._id}/cast`, formData);
@@ -87,9 +81,7 @@ export const DELETE_CASTMEMBER_ASYNC = createAsyncThunk<
   { state: RootState }
 >("cast/DELETE_CASTMEMBER_ASYNC", async ({ castMember }, { getState }) => {
   try {
-    const formData = new FormData();
-    formData.append("action", "DELETE");
-    formData.append("data", JSON.stringify(castMember));
+    const formData = buildCastForm("DELETE", castMember);
 
     const response: AxiosResponse<ExpectedServerSuccess | ExpectedServerFailure> =
       await AXIOS_API.post(`/shows/${getState().show._id}/cast`, formData);
