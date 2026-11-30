@@ -76,7 +76,7 @@ export const GET_SHOW_ASYNC = createAsyncThunk<
   try {
     let data: ExpectedServerSuccess | ExpectedServerFailure = await fetchShowData(
       showId,
-      getState().auth.ACCESS_TOKEN
+      getState().auth.ACCESS_TOKEN,
     );
 
     if (data.status === "ok") {
@@ -93,7 +93,8 @@ export const GET_SHOW_ASYNC = createAsyncThunk<
         accessList: data.show.accessList,
       };
     } else throw Error("Unknown error");
-  } catch {
+  } catch (e) {
+    console.error("GET_SHOW_ASYNC failed", e);
     dispatch(SET_LOADED());
     return Promise.reject("Server rejected your request.");
   }
@@ -107,7 +108,7 @@ export const GET_SHOW_BACKGROUND = createAsyncThunk<
   try {
     let data: ExpectedServerSuccess | ExpectedServerFailure = await fetchShowData(
       showId,
-      getState().auth.ACCESS_TOKEN
+      getState().auth.ACCESS_TOKEN,
     );
 
     if (data.status === "ok") {
@@ -146,7 +147,7 @@ export const SEARCH = createAsyncThunk<ISearchResult, { search: string }, { stat
         "/search",
         {
           search,
-        }
+        },
       );
 
       dispatch(SET_LOADED());
@@ -168,7 +169,7 @@ export const SEARCH = createAsyncThunk<ISearchResult, { search: string }, { stat
       console.log("error in search", e);
       return Promise.reject("Server rejected your request.");
     }
-  }
+  },
 );
 
 export const DELETE_SHOW = createAsyncThunk<any, undefined, { state: RootState }>(
@@ -176,7 +177,7 @@ export const DELETE_SHOW = createAsyncThunk<any, undefined, { state: RootState }
   async (_, { getState, dispatch }) => {
     try {
       const response = await AXIOS_API.delete<ExpectedServerSuccess | ExpectedServerFailure>(
-        `/shows/${getState().show._id}`
+        `/shows/${getState().show._id}`,
       );
       if (response.data.status === "error") throw response.data.error;
       dispatch(DELETE_SHOW_FROM_USER({ _id: getState().show._id }));
@@ -185,7 +186,7 @@ export const DELETE_SHOW = createAsyncThunk<any, undefined, { state: RootState }
       console.log("Delete show error", e);
       return Promise.reject(e);
     }
-  }
+  },
 );
 
 const showSlice = createSlice({

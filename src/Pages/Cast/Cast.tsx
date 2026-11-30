@@ -64,6 +64,8 @@ const Cast = ({ navigation, cast, status }: InnerProps) => {
     });
   }, [cast]);
 
+  // console.log("Cast.tsx - castRenderList", castRenderList);
+
   return (
     <SafeAreaView style={GlobalStyles.container}>
       <PageHeader label={"Cast"} back />

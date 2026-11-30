@@ -50,7 +50,7 @@ const CastMemberSmall = ({ castMember }: Props) => {
           source={
             castMember.imageUrls?.length
               ? {
-                  uri: `${API_URI}/images/${castMember.imageUrls[0]}`,
+                  uri: castMember.imageUrls[0],
                 }
               : require("../../Assets/placeholder_headshot.png")
           }

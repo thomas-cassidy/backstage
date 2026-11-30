@@ -30,7 +30,7 @@ import { faChevronLeft, faChevronRight, faTrashAlt } from "@fortawesome/free-sol
 import { getAuth, getCast } from "../../Redux/Helpers";
 import * as ImagePicker from "expo-image-picker";
 import DismissKeyboard from "../../Components/DismissKeyboard";
-import { API_URI } from "../../Util/Config";
+import { GET_SHOW_ASYNC } from "../../Redux/show";
 
 const { width } = Dimensions.get("window");
 
@@ -58,6 +58,7 @@ interface InnerProps extends OuterProps {
 const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps) => {
   const { _id } = route.params;
   const dispatch = useAppDispatch();
+  const showId = useAppSelector((s) => s.show._id);
 
   const castMember = cast.find((c) => c._id === _id);
   const [newCastMember] = useState(_id === "-1" || _id === -1);
@@ -77,6 +78,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
   );
   const [currentImage, setCurrentImage] = useState(0);
   const [newImage, setNewImage] = useState<ImagePicker.ImagePickerAsset>();
+  const [failed, setFailed] = useState(false);
 
   const color = editing ? GlobalColors.background : GlobalColors.text_primary;
   const background = editing ? GlobalColors.text_primary : GlobalColors.background;
@@ -135,7 +137,6 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
         }
       >,
     ) => {
-      console.log(newCastMember);
       if (!newCastMember && hasChanges) {
         e.preventDefault();
         Alert.alert("You have unsaved changes", "", [
@@ -161,10 +162,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
       return Alert.alert(
         "You will need to give permission for this app to access the camera in the settings app.",
       );
-    // const result = await ImagePicker.launchCameraAsync({
-    //   allowsMultipleSelection: false,
-    //   allowsEditing: true,
-    // });
+
     const result = await ImagePicker.launchImageLibraryAsync({
       allowsMultipleSelection: false,
       allowsEditing: true,
@@ -178,14 +176,19 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
 
   const imageSource = newImage
     ? { uri: newImage.uri }
-    : tempCastMember.images?.length
+    : tempCastMember.imageUrls?.length
       ? {
-          uri: `${API_URI}/images/${tempCastMember.images[currentImage]}`,
-          headers: {
-            "x-access-token": ACCESS_TOKEN,
-          },
+          uri: tempCastMember.imageUrls[currentImage],
         }
       : require("../../Assets/placeholder_headshot.png");
+
+  const onError = () => {
+    if (!failed) {
+      setFailed(true);
+      dispatch(GET_SHOW_ASYNC({ showId }));
+    }
+  };
+
   return (
     <DismissKeyboard>
       <SafeAreaView style={styles.container}>
@@ -248,13 +251,7 @@ const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps
                   <FontAwesomeIcon icon={faTrashAlt} color={"darkred"} size={25} />
                 </TouchableOpacity>
               )}
-              <Image
-                source={imageSource}
-                onError={(err) => {
-                  dispatch(REFRESH_ACCESS_TOKEN());
-                }}
-                style={styles.image}
-              />
+              <Image source={imageSource} onError={onError} style={styles.image} />
             </TouchableOpacity>
             {editing && <RoundButton label="Set as Default" style={{ margin: 10 }} />}
           </View>

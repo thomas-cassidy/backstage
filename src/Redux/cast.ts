@@ -63,7 +63,7 @@ export const UPDATE_CASTMEMBER_ASYNC = createAsyncThunk<
     const response: AxiosResponse<any, ExpectedServerSuccess | ExpectedServerFailure> =
       await AXIOS_API.post(`/shows/${getState().show._id}/cast`, formData);
 
-    console.log("cast update axios response", response.status);
+    console.log("cast update axios response", response.status, response.data);
     if (response.data.status === "error") {
       console.log("cast update", response.data.error);
       throw new Error();
