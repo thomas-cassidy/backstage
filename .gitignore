@@ -12,6 +12,5 @@ web-build/
 # macOS
 .DS_Store
 
-.env.local
 .env*.local
 yarn-error.log

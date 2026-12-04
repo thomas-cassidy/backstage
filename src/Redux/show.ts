@@ -193,8 +193,8 @@ const showSlice = createSlice({
   name: "show",
   initialState,
   reducers: {
-    SET_SHOW: (state, { payload }: PayloadAction<typeof initialState>) => {
-      return (state = payload);
+    SET_SHOW: (_, { payload }: PayloadAction<typeof initialState>) => {
+      return payload;
     },
   },
   extraReducers: (builder) => {

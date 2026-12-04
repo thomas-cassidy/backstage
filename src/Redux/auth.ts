@@ -5,7 +5,6 @@ import { ExpectedServerFailure, User } from "../Types/AppTypes";
 import { fetchShowNames } from "../Util/FetchShowNames";
 import { ADD_SHOW_TO_USER, SET_USER } from "./user";
 import { SET_LOADED, SET_LOADING } from "./status";
-import { refreshAccessToken } from "../Util/RefreshAccessToken";
 import { Alert } from "react-native";
 import { RootState } from "./store";
 import { API_URI } from "../Util/Config";
@@ -101,15 +100,6 @@ export const LOGOUT_ASYNC = createAsyncThunk("logout", async () => {
   }
   return;
 });
-
-export const REFRESH_ACCESS_TOKEN = createAsyncThunk(
-  "REFRESH_ACCESS_TOKEN",
-  async (_, { dispatch }) => {
-    const ACCESS_TOKEN = await refreshAccessToken();
-    dispatch(SET_ACCESS_TOKEN(ACCESS_TOKEN));
-    return;
-  },
-);
 
 interface ExpectedServerSuccessAuthorize {
   status: "ok";

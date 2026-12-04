@@ -1,5 +1,5 @@
 import axios, { AxiosError, AxiosRequestConfig } from "axios";
-import { AppStore } from "../Redux/store";
+import type { AppStore } from "../Redux/store";
 import { API_URI } from "./Config";
 import { refreshAccessToken } from "./RefreshAccessToken";
 import { LOGOUT_ASYNC, SET_ACCESS_TOKEN } from "../Redux/auth";
@@ -29,7 +29,7 @@ export const setupInterceptors = (store: AppStore) => {
     async (error: AxiosError) => {
       const original = error.config as AxiosRequestConfig & { _retry?: boolean };
 
-      if (error.response?.status !== 401 || !original || !original._retry) {
+      if (error.response?.status !== 401 || !original || original._retry) {
         return Promise.reject(error);
       }
       original._retry = true;
@@ -37,6 +37,7 @@ export const setupInterceptors = (store: AppStore) => {
       try {
         const token = await getFreshAccessToken();
         store.dispatch(SET_ACCESS_TOKEN(token));
+        console.log("Refreshed access token");
         return AXIOS_API(original);
       } catch (refreshError) {
         store.dispatch(LOGOUT_ASYNC());
