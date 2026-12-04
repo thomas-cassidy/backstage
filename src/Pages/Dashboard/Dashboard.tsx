@@ -57,7 +57,7 @@ const Dashboard = ({ navigation }: Props) => {
           </>
         )}
         <ScrollView scrollEnabled={user.shows.length > 4}>
-          {user.shows.map((show, i) => (
+          {user.shows.map((show) => (
             <BarLink
               label={show.name}
               key={show._id}

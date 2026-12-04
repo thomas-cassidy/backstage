@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { CueType, ExpectedServerFailure, Plot } from "../Types/AppTypes";
 import { RootState } from "./store";
 import { AxiosResponse } from "axios";
-import { AXIOS_API } from "../Util/NotAxios";
+import { AXIOS_API } from "../Util/Axios";
 import { Alert } from "react-native";
 
 export interface PlotState {
@@ -20,7 +20,7 @@ type ExpectedServerSuccess = {
 
 export const ADD_PLOT_ASYNC = createAsyncThunk<Plot[], string, { state: RootState }>(
   "plots/ADD_PLOT_ASYNC",
-  async (name, { getState, dispatch }) => {
+  async (name, { getState }) => {
     let plot: Plot = {
       _id: -1,
       cues: [],
@@ -42,7 +42,7 @@ export const ADD_PLOT_ASYNC = createAsyncThunk<Plot[], string, { state: RootStat
 );
 export const UPDATE_CUE_ASYNC = createAsyncThunk<Plot[], string | number, { state: RootState }>(
   "plots/UPDATE_PLOT_ASYNC",
-  async (_id, { getState, dispatch }) => {
+  async (_id, { getState }) => {
     try {
       let plot = getState().plots.plots.find((p) => p._id === _id);
       if (!plot) throw new Error("Internal error. Plot not found.");
@@ -69,7 +69,7 @@ export const plotSlice = createSlice({
   name: "plots",
   initialState: initialState,
   reducers: {
-    SET_PLOTS: ({ plots }, { payload }: PayloadAction<Plot[]>) => {
+    SET_PLOTS: (_, { payload }: PayloadAction<Plot[]>) => {
       return { plots: payload };
     },
     ADD_PLOT: ({ plots }, { payload: { name } }: PayloadAction<{ name: string }>) => {
@@ -92,7 +92,7 @@ export const plotSlice = createSlice({
       });
     },
     ADD_CUE: ({ plots }, { payload }: PayloadAction<{ _id: string | number; index: number }>) => {
-      plots.map((p, i) => {
+      plots.map((p) => {
         if (p._id === payload._id)
           p.cues.splice(payload.index + 1, 0, {
             _id: Math.random().toString(),
@@ -108,7 +108,7 @@ export const plotSlice = createSlice({
       { payload }: PayloadAction<{ _id: string | number; index: number }>,
     ) => {
       if (plots.length === 1) return;
-      plots.map((p, i) => {
+      plots.map((p) => {
         if (p._id === payload._id) p.cues.splice(payload.index, 1);
       });
     },
@@ -140,13 +140,13 @@ export const plotSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(UPDATE_CUE_ASYNC.fulfilled, (e, { payload }) => {
+    builder.addCase(UPDATE_CUE_ASYNC.fulfilled, (_, { payload }) => {
       return { plots: payload };
     });
-    builder.addCase(ADD_PLOT_ASYNC.fulfilled, (e, { payload }) => {
+    builder.addCase(ADD_PLOT_ASYNC.fulfilled, (_, { payload }) => {
       return { plots: payload };
     });
-    builder.addCase(ADD_PLOT_ASYNC.rejected, (e, { error }) => {
+    builder.addCase(ADD_PLOT_ASYNC.rejected, (_, { error }) => {
       return error.message ? Alert.alert(error.message) : Alert.alert("Something went wrong");
     });
   },

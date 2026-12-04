@@ -15,7 +15,6 @@ import {
 } from "../Pages";
 import { useAppSelector } from "../Redux/hooks";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
-import { useInterceptors } from "./NotAxios";
 import { ShowSettings } from "../Pages/ShowSettings";
 import { AppRoutes } from "./Routes";
 import { Search } from "../Pages/Dashboard";
@@ -25,7 +24,6 @@ const MainStack = createStackNavigator<AppRoutes>();
 const Navigator = () => {
   const auth = useAppSelector((state) => state.auth);
   const status = useAppSelector((state) => state.status);
-  useInterceptors();
 
   return (
     <>

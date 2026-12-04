@@ -2,10 +2,10 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AxiosResponse } from "axios";
 import { Alert } from "react-native";
 import { CastMember } from "../Types/AppTypes";
-import { AXIOS_API } from "../Util/NotAxios";
 import { initialCastState } from "../Util/InitialState";
 import { RootState } from "./store";
 import { ImagePickerAsset } from "expo-image-picker";
+import { AXIOS_API } from "../Util/Axios";
 
 interface ExpectedServerSuccess {
   status: "ok";
@@ -56,7 +56,7 @@ export const UPDATE_CASTMEMBER_ASYNC = createAsyncThunk<
   CastMember[],
   { castMember: CastMember; image?: ImagePickerAsset },
   { state: RootState }
->("cast/UPDATE_CASTMEMBER_ASYNC", async ({ castMember, image }, { getState, dispatch }) => {
+>("cast/UPDATE_CASTMEMBER_ASYNC", async ({ castMember, image }, { getState }) => {
   try {
     const formData = buildCastForm("UPDATE", castMember, image);
 
@@ -102,9 +102,9 @@ export const castSlice = createSlice({
   name: "cast",
   initialState: initialCastState,
   reducers: {
-    SET_CAST: ({ cast }, { payload }: PayloadAction<CastMember[]>) => {
+    SET_CAST: (_, { payload }: PayloadAction<CastMember[]>) => {
       let allGroups: string[] = [];
-      payload.map((c, i) => {
+      payload.map((c) => {
         if (c.category) {
           if (allGroups.indexOf(c.category) === -1) {
             allGroups.push(c.category);
@@ -135,11 +135,11 @@ export const castSlice = createSlice({
     builder.addCase(UPDATE_CASTMEMBER_ASYNC.rejected, () => {
       Alert.alert("Network Error", "CastMember was not updated.");
     });
-    builder.addCase(ADD_CASTMEMBER_ASYNC.fulfilled, ({ cast }, { payload }) => {
+    builder.addCase(ADD_CASTMEMBER_ASYNC.fulfilled, (_, { payload }) => {
       if (!payload) return;
       return { cast: payload, groups: [] };
     });
-    builder.addCase(DELETE_CASTMEMBER_ASYNC.fulfilled, ({ cast }, { payload }) => {
+    builder.addCase(DELETE_CASTMEMBER_ASYNC.fulfilled, (_, { payload }) => {
       if (!payload) return;
       return { cast: payload, groups: [] };
     });

@@ -9,9 +9,7 @@ const { container } = GlobalStyles;
 
 const { width } = Dimensions.get("window");
 
-type Props = {};
-
-const Settings = (props: Props) => {
+const Settings = () => {
   const dispatch = useAppDispatch();
 
   return (

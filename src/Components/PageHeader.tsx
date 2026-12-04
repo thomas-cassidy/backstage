@@ -17,7 +17,7 @@ interface Props {
 
 const getFontSize = (length?: number) => {
   // if (length) return length > 12 ? 30 : 36
-  return 36;
+  return length ? 36 : 36;
 };
 
 const PageHeader = ({ label, edit, onEdit, back, onBack, backLabel, light = true }: Props) => {

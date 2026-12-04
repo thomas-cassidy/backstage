@@ -19,7 +19,7 @@ const user = createSlice({
     },
     ADD_SHOW_TO_USER: (
       state,
-      { payload }: PayloadAction<{ _id: string | number; name: string }>
+      { payload }: PayloadAction<{ _id: string | number; name: string }>,
     ) => {
       state.user?.shows.push(payload);
     },
@@ -30,7 +30,7 @@ const user = createSlice({
       }
     },
   },
-  extraReducers: (builder) => {},
+  extraReducers: () => {},
 });
 
 export const { SET_USER, ADD_SHOW_TO_USER, DELETE_SHOW_FROM_USER } = user.actions;

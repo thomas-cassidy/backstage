@@ -39,7 +39,7 @@ const persistRootReducer = persistReducer(
   rootReducer,
 );
 
-const ACTION_LOGGER: Middleware = ({ getState }) => {
+const ACTION_LOGGER: Middleware = () => {
   return (next) => (action) => {
     if (__DEV__ && isAction(action)) console.log(action.type);
     return next(action);

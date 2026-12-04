@@ -42,7 +42,7 @@ const Swipeable = ({
 
   const panResponder = PanResponder.create({
     onMoveShouldSetPanResponder: (_, { dx }) => Math.abs(dx) > 10 || Math.abs(dx) < -10,
-    onPanResponderMove: (e, { dx, dy }) => {
+    onPanResponderMove: (_, { dx, dy }) => {
       if (dy > 5 || dy < -10)
         return Animated.timing(positionX, { toValue: 0, useNativeDriver: true }).start();
       if (dx > 0 && !canSwipeFromLeft) return;

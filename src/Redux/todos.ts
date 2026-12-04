@@ -3,12 +3,12 @@ import { ExpectedServerFailure, ExpectedServerSuccess, ToDo } from "../Types/App
 import { initialTodosState } from "../Util/InitialState";
 import { RootState } from "./store";
 import { AxiosResponse } from "axios";
-import { AXIOS_API } from "../Util/NotAxios";
+import { AXIOS_API } from "../Util/Axios";
 import { Alert } from "react-native";
 
 export const ADD_TODO = createAsyncThunk<ToDo[], string, { state: RootState }>(
   "todos/ADD_TODO",
-  async (name, { getState, dispatch }) => {
+  async (name, { getState }) => {
     try {
       const response: AxiosResponse<any, ExpectedServerSuccess | ExpectedServerFailure> =
         await AXIOS_API.post(`/shows/${getState().show._id}/todos`, {
@@ -30,7 +30,7 @@ export const ADD_TODO = createAsyncThunk<ToDo[], string, { state: RootState }>(
 
 export const UPDATE_TODO = createAsyncThunk<ToDo[], ToDo, { state: RootState }>(
   "todos/UPDATE_TODO",
-  async (Todo, { getState, dispatch }) => {
+  async (Todo, { getState }) => {
     try {
       const response: AxiosResponse<any, ExpectedServerSuccess | ExpectedServerFailure> =
         await AXIOS_API.post(`/shows/${getState().show._id}/todos`, {
@@ -51,7 +51,7 @@ export const UPDATE_TODO = createAsyncThunk<ToDo[], ToDo, { state: RootState }>(
 );
 export const DELETE_TODO = createAsyncThunk<ToDo[], ToDo, { state: RootState }>(
   "todos/DELETE_TODO",
-  async (Todo, { getState, dispatch }) => {
+  async (Todo, { getState }) => {
     try {
       const response: AxiosResponse<any, ExpectedServerSuccess | ExpectedServerFailure> =
         await AXIOS_API.post(`/shows/${getState().show._id}/todos`, {

@@ -190,7 +190,7 @@ const auth = createSlice({
     builder.addCase(LOGOUT_ASYNC.rejected, (state) => {
       return { ...state, loggedIn: false, ACCESS_TOKEN: "" };
     });
-    builder.addCase(ACCESS_SHOW.fulfilled, (state, { payload }) => {});
+    builder.addCase(ACCESS_SHOW.fulfilled, () => {});
   },
 });
 

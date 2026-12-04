@@ -54,7 +54,7 @@ interface InnerProps extends OuterProps {
   cast: CastMember[];
 }
 
-const CastMemberProfile = ({ route, navigation, cast, ACCESS_TOKEN }: InnerProps) => {
+const CastMemberProfile = ({ route, navigation, cast }: InnerProps) => {
   const { _id } = route.params;
   const dispatch = useAppDispatch();
   const showId = useAppSelector((s) => s.show._id);

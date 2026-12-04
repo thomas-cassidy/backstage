@@ -87,7 +87,7 @@ const Todos = () => {
             value={newTodoName}
             onChangeText={(text) => setNewTodoName(text)}
             onSubmitEditing={() =>
-              dispatch(ADD_TODO(newTodoName)).then((e) => {
+              dispatch(ADD_TODO(newTodoName)).then(() => {
                 setNewTodoName("");
               })
             }
@@ -97,7 +97,7 @@ const Todos = () => {
             style={{ marginBottom: 0 }}
             label={"New To Do"}
             onPress={() =>
-              dispatch(ADD_TODO(newTodoName)).then((e) => {
+              dispatch(ADD_TODO(newTodoName)).then(() => {
                 textBoxRef.current?.blur();
                 setNewTodoName("");
               })
@@ -173,7 +173,7 @@ const Todo = ({
 
   const panResponder = PanResponder.create({
     onMoveShouldSetPanResponder: (_, { dx }) => Math.abs(dx) > 10 || Math.abs(dx) < -10,
-    onPanResponderMove: (e, { dx, dy }) => {
+    onPanResponderMove: (_, { dx, dy }) => {
       if (dy > 5 || dy < -10)
         return Animated.timing(positionX, { toValue: 0, useNativeDriver: true }).start();
       if (dx > width / 3) {
