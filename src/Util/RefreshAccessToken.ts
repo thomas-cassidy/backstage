@@ -12,7 +12,7 @@ export const refreshAccessToken = async (): Promise<string> => {
     { headers: { "x-refresh-token": REFRESH_TOKEN } },
   );
 
-  await secureStore.setItem("REFRESH_TOKEN", data.REFRESH_TOKEN);
+  await secureStore.setItemAsync("REFRESH_TOKEN", data.REFRESH_TOKEN);
 
   return data.ACCESS_TOKEN;
 };
