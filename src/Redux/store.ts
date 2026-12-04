@@ -17,6 +17,7 @@ import userSliceReducer from "./user";
 import statusSliceReducer from "./status";
 import showSliceReducer from "./show";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { setupInterceptors } from "../Util/Axios";
 
 const rootReducer = combineReducers({
   status: statusSliceReducer,
@@ -54,6 +55,9 @@ const store = configureStore({
       },
     }).concat([ACTION_LOGGER]),
 });
+
+setupInterceptors(store);
+export type AppStore = typeof store;
 
 export const storePersistor = persistStore(store);
 

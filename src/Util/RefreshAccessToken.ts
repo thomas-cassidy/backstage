@@ -6,15 +6,13 @@ export const refreshAccessToken = async (): Promise<string> => {
   const REFRESH_TOKEN = await secureStore.getItemAsync("REFRESH_TOKEN");
   if (!REFRESH_TOKEN) throw new Error("No refresh token");
 
-  let response = await axios.post(
+  let { data } = await axios.post(
     `${API_URI}/refresh`,
     {},
-    {
-      headers: {
-        "x-refresh-token": REFRESH_TOKEN,
-      },
-    },
+    { headers: { "x-refresh-token": REFRESH_TOKEN } },
   );
 
-  return response.data.ACCESS_TOKEN;
+  await secureStore.setItem("REFRESH_TOKEN", data.REFRESH_TOKEN);
+
+  return data.ACCESS_TOKEN;
 };

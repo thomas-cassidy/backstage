@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AxiosResponse } from "axios";
 import { Alert } from "react-native";
 import { CastMember } from "../Types/AppTypes";
-import { AXIOS_API } from "../Util/Axios";
+import { AXIOS_API } from "../Util/NotAxios";
 import { initialCastState } from "../Util/InitialState";
 import { RootState } from "./store";
 import { ImagePickerAsset } from "expo-image-picker";

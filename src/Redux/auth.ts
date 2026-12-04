@@ -89,21 +89,22 @@ export const LOGIN_ASYNC = createAsyncThunk<
   }
 });
 
-export const LOGOUT_ASYNC = createAsyncThunk("logout", async (state, { dispatch }) => {
-  dispatch(SET_LOADING());
+export const LOGOUT_ASYNC = createAsyncThunk("logout", async () => {
   const REFRESH_TOKEN = await secureStore.getItemAsync("REFRESH_TOKEN");
+  await secureStore.deleteItemAsync("REFRESH_TOKEN");
   if (REFRESH_TOKEN) {
-    await axios.delete(`${API_URI}/logout`, {
-      data: { token: REFRESH_TOKEN },
-    });
+    await axios
+      .delete(`${API_URI}/logout`, {
+        data: { token: REFRESH_TOKEN },
+      })
+      .catch(() => {});
   }
-  dispatch(SET_LOADED());
   return;
 });
 
 export const REFRESH_ACCESS_TOKEN = createAsyncThunk(
   "REFRESH_ACCESS_TOKEN",
-  async (state, { dispatch }) => {
+  async (_, { dispatch }) => {
     const ACCESS_TOKEN = await refreshAccessToken();
     dispatch(SET_ACCESS_TOKEN(ACCESS_TOKEN));
     return;
@@ -160,7 +161,7 @@ const auth = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(LOGIN_ASYNC.pending, (state, action) => {
+    builder.addCase(LOGIN_ASYNC.pending, () => {
       console.log("login pending");
     });
     builder.addCase(LOGIN_ASYNC.fulfilled, (state, { payload }) => {

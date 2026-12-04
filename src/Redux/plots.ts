@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { CueType, ExpectedServerFailure, Plot } from "../Types/AppTypes";
 import { RootState } from "./store";
 import { AxiosResponse } from "axios";
-import { AXIOS_API } from "../Util/Axios";
+import { AXIOS_API } from "../Util/NotAxios";
 import { Alert } from "react-native";
 
 export interface PlotState {
@@ -38,7 +38,7 @@ export const ADD_PLOT_ASYNC = createAsyncThunk<Plot[], string, { state: RootStat
       console.log("error occurred in plot add");
       throw e;
     }
-  }
+  },
 );
 export const UPDATE_CUE_ASYNC = createAsyncThunk<Plot[], string | number, { state: RootState }>(
   "plots/UPDATE_PLOT_ASYNC",
@@ -62,7 +62,7 @@ export const UPDATE_CUE_ASYNC = createAsyncThunk<Plot[], string | number, { stat
       console.log("error occurred in cue update");
       throw e;
     }
-  }
+  },
 );
 
 export const plotSlice = createSlice({
@@ -105,7 +105,7 @@ export const plotSlice = createSlice({
     },
     DELETE_CUE: (
       { plots },
-      { payload }: PayloadAction<{ _id: string | number; index: number }>
+      { payload }: PayloadAction<{ _id: string | number; index: number }>,
     ) => {
       if (plots.length === 1) return;
       plots.map((p, i) => {
@@ -121,7 +121,7 @@ export const plotSlice = createSlice({
         index: number;
         field: keyof CueType;
         value: string | number;
-      }>
+      }>,
     ) => {
       let p = plots.find((p) => p._id === _id);
       if (p) {

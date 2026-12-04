@@ -1,73 +1,47 @@
-import axios, { AxiosError } from "axios";
-import { useEffect, useState } from "react";
-import { SET_ACCESS_TOKEN } from "../Redux/auth";
-import { useAppDispatch, useAppSelector } from "../Redux/hooks";
-import { refreshAccessToken } from "./RefreshAccessToken";
-import { getAuth } from "../Redux/Helpers";
+import axios, { AxiosError, AxiosRequestConfig } from "axios";
+import { AppStore } from "../Redux/store";
 import { API_URI } from "./Config";
+import { refreshAccessToken } from "./RefreshAccessToken";
+import { LOGOUT_ASYNC, SET_ACCESS_TOKEN } from "../Redux/auth";
 
-export const AXIOS_API = axios.create({
-  baseURL: API_URI,
-  timeout: 5000,
-});
+export const AXIOS_API = axios.create({ baseURL: API_URI, timeout: 5000 });
 
-export const useInterceptors = (): number[] => {
-  const auth = useAppSelector(getAuth);
-  const dispatch = useAppDispatch();
-  const [reqInterceptor, setReqInterceptor] = useState<number>(0);
-  const [resInterceptor, setResInterceptor] = useState<number>(0);
+let refreshPromise: Promise<string> | null = null;
 
-  useEffect(() => {
-    AXIOS_API.interceptors.request.eject(reqInterceptor);
-    AXIOS_API.interceptors.response.eject(resInterceptor);
+const getFreshAccessToken = () => {
+  if (!refreshPromise) {
+    refreshPromise = refreshAccessToken().finally(() => {
+      refreshPromise = null;
+    });
+  }
+  return refreshPromise;
+};
 
-    setReqInterceptor(() =>
-      AXIOS_API.interceptors.request.use(
-        async (config) => {
-          if (!config.headers || !config.headers["x-access-token"]) {
-            config.headers = {
-              "x-access-token": auth.ACCESS_TOKEN,
-            };
-          }
-          return config;
-        },
-        (error) => {
-          Promise.reject(error);
-        },
-      ),
-    );
+export const setupInterceptors = (store: AppStore) => {
+  AXIOS_API.interceptors.request.use((config) => {
+    config.headers = config.headers ?? {};
+    config.headers["x-access-token"] = store.getState().auth.ACCESS_TOKEN;
+    return config;
+  });
 
-    setResInterceptor(() =>
-      AXIOS_API.interceptors.response.use(
-        (response) => {
-          return response;
-        },
-        async (error: AxiosError) => {
-          console.log("response interceptor err", error.message);
+  AXIOS_API.interceptors.response.use(
+    (response) => response,
+    async (error: AxiosError) => {
+      const original = error.config as AxiosRequestConfig & { _retry?: boolean };
 
-          const originalRequest = error.config as typeof error.config & {
-            _retry?: boolean;
-          };
+      if (error.response?.status !== 401 || !original || !original._retry) {
+        return Promise.reject(error);
+      }
+      original._retry = true;
 
-          if (!originalRequest._retry) {
-            console.log("retry time");
-            originalRequest._retry = true;
-
-            const ACCESS_TOKEN = await refreshAccessToken();
-            dispatch(SET_ACCESS_TOKEN(ACCESS_TOKEN));
-            console.log("access token changed to", ACCESS_TOKEN);
-
-            originalRequest.headers = {
-              ...originalRequest.headers,
-              "x-access-token": ACCESS_TOKEN,
-            };
-            return AXIOS_API(originalRequest);
-          }
-          return error.response;
-        },
-      ),
-    );
-  }, [auth.ACCESS_TOKEN]);
-
-  return [reqInterceptor, resInterceptor];
+      try {
+        const token = await getFreshAccessToken();
+        store.dispatch(SET_ACCESS_TOKEN(token));
+        return AXIOS_API(original);
+      } catch (refreshError) {
+        store.dispatch(LOGOUT_ASYNC());
+        return Promise.reject(refreshError);
+      }
+    },
+  );
 };

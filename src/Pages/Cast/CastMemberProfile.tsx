@@ -24,7 +24,6 @@ import {
   UPDATE_CASTMEMBER_ASYNC,
 } from "../../Redux/cast";
 import { CastMember } from "../../Types/AppTypes";
-import { REFRESH_ACCESS_TOKEN } from "../../Redux/auth";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import { faChevronLeft, faChevronRight, faTrashAlt } from "@fortawesome/free-solid-svg-icons";
 import { getAuth, getCast } from "../../Redux/Helpers";

@@ -3,7 +3,7 @@ import { ExpectedServerFailure, ExpectedServerSuccess, ToDo } from "../Types/App
 import { initialTodosState } from "../Util/InitialState";
 import { RootState } from "./store";
 import { AxiosResponse } from "axios";
-import { AXIOS_API } from "../Util/Axios";
+import { AXIOS_API } from "../Util/NotAxios";
 import { Alert } from "react-native";
 
 export const ADD_TODO = createAsyncThunk<ToDo[], string, { state: RootState }>(
@@ -25,7 +25,7 @@ export const ADD_TODO = createAsyncThunk<ToDo[], string, { state: RootState }>(
       console.log("error occurred in todo add");
       throw new Error();
     }
-  }
+  },
 );
 
 export const UPDATE_TODO = createAsyncThunk<ToDo[], ToDo, { state: RootState }>(
@@ -47,7 +47,7 @@ export const UPDATE_TODO = createAsyncThunk<ToDo[], ToDo, { state: RootState }>(
       console.log("error occurred in todo update");
       throw new Error();
     }
-  }
+  },
 );
 export const DELETE_TODO = createAsyncThunk<ToDo[], ToDo, { state: RootState }>(
   "todos/DELETE_TODO",
@@ -68,7 +68,7 @@ export const DELETE_TODO = createAsyncThunk<ToDo[], ToDo, { state: RootState }>(
       console.log("error occurred in todo delete");
       throw new Error();
     }
-  }
+  },
 );
 
 export const todosSlice = createSlice({

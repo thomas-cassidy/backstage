@@ -15,7 +15,7 @@ import {
 } from "../Pages";
 import { useAppSelector } from "../Redux/hooks";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
-import { useInterceptors } from "./Axios";
+import { useInterceptors } from "./NotAxios";
 import { ShowSettings } from "../Pages/ShowSettings";
 import { AppRoutes } from "./Routes";
 import { Search } from "../Pages/Dashboard";

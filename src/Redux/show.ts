@@ -7,7 +7,7 @@ import { ISearchResult, SET_LOADED, SET_LOADING, SET_SEARCH_RESULT } from "./sta
 import { RootState } from "./store";
 import { SET_TODOS } from "./todos";
 import { Alert } from "react-native";
-import { AXIOS_API } from "../Util/Axios";
+import { AXIOS_API } from "../Util/NotAxios";
 import { ADD_SHOW_TO_USER, DELETE_SHOW_FROM_USER } from "./user";
 
 export type ShowState = {

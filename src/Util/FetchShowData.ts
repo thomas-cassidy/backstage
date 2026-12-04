@@ -1,5 +1,5 @@
 // import axios from "axios";
-import { AXIOS_API } from "./Axios";
+import { AXIOS_API } from "./NotAxios";
 
 export const fetchShowData = async (showId: number | string, ACCESS_TOKEN: string) => {
   console.log("fetchshowdata");

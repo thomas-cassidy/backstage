@@ -1,22 +1,11 @@
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useCallback, useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Dimensions,
-  Image,
-  Pressable,
-  ImageErrorEvent,
-} from "react-native";
+import { useState } from "react";
+import { View, Text, StyleSheet, Dimensions, Image, Pressable } from "react-native";
 import { useAppDispatch, useAppSelector } from "../../Redux/hooks";
 import { CastMember } from "../../Types/AppTypes";
 import { GlobalColors, GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { AppRoutes } from "../../Util/Routes";
-
-import { refreshAccessToken } from "../../Util/RefreshAccessToken";
-import { API_URI } from "../../Util/Config";
 import { GET_SHOW_ASYNC } from "../../Redux/show";
 const { width } = Dimensions.get("window");
 
