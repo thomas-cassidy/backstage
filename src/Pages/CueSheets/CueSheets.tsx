@@ -1,9 +1,10 @@
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Alert, Dimensions, SafeAreaView, Text, TouchableOpacity, ScrollView } from "react-native";
 import { BarLink, PageHeader, RoundButton, Swipeable } from "../../Components";
-import { useAppSelector } from "../../Redux/hooks";
+import { useAppDispatch, useAppSelector } from "../../Redux/hooks";
 import { GlobalStyles, Sizes } from "../../Util/GlobalStyles";
 import { AppRoutes } from "../../Util/Routes";
+import { DELETE_PLOT_ASYNC } from "../../Redux/plots";
 
 const { width } = Dimensions.get("window");
 
@@ -13,6 +14,7 @@ interface Props {
 
 const CueSheets = ({ navigation }: Props) => {
   const { plots } = useAppSelector((state) => state.plots);
+  const dispatch = useAppDispatch();
 
   return (
     <SafeAreaView style={GlobalStyles.container}>
@@ -29,7 +31,7 @@ const CueSheets = ({ navigation }: Props) => {
                 title: "Are you sure you wish to delete this plot?",
                 message: "This cannot be undone",
               }}
-              onDelete={() => Alert.alert("This feature is not implemented yet")}
+              onDelete={() => dispatch(DELETE_PLOT_ASYNC(plot._id))}
             >
               <TouchableOpacity
                 style={{ flex: 1 }}

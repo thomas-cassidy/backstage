@@ -40,6 +40,32 @@ export const ADD_PLOT_ASYNC = createAsyncThunk<Plot[], string, { state: RootStat
     }
   },
 );
+
+export const DELETE_PLOT_ASYNC = createAsyncThunk<Plot[], string | number, { state: RootState }>(
+  "plots/DELETE_PLOT_ASYNC",
+  async (_id, { getState }) => {
+    try {
+      let plot = getState().plots.plots.find((p) => p._id === _id);
+      if (!plot) throw new Error("Internal error. Plot not found.");
+
+      const response: AxiosResponse<ExpectedServerSuccess | ExpectedServerFailure> =
+        await AXIOS_API.post(`/shows/${getState().show._id}/plots`, {
+          action: "DELETE",
+          data: plot,
+        });
+
+      if (response.data.status === "error") {
+        console.log("cue update", response.data.error);
+        throw new Error();
+      } else {
+        return response.data.plots;
+      }
+    } catch (e) {
+      console.log("error occurred in plot delete");
+      throw e;
+    }
+  },
+);
 export const UPDATE_CUE_ASYNC = createAsyncThunk<Plot[], string | number, { state: RootState }>(
   "plots/UPDATE_PLOT_ASYNC",
   async (_id, { getState }) => {
@@ -147,6 +173,12 @@ export const plotSlice = createSlice({
       return { plots: payload };
     });
     builder.addCase(ADD_PLOT_ASYNC.rejected, (_, { error }) => {
+      return error.message ? Alert.alert(error.message) : Alert.alert("Something went wrong");
+    });
+    builder.addCase(DELETE_PLOT_ASYNC.fulfilled, (_, { payload }) => {
+      return { plots: payload };
+    });
+    builder.addCase(DELETE_PLOT_ASYNC.rejected, (_, { error }) => {
       return error.message ? Alert.alert(error.message) : Alert.alert("Something went wrong");
     });
   },
